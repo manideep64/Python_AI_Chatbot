@@ -20,7 +20,7 @@ api_key = os.getenv("GEMINI_API_KEY")
 
 # Check whether API key is available
 if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing from .env file")
+    raise ValueError("GEMINI_API_KEY environment variable is missing")
 
 
 # Create Gemini client
@@ -53,6 +53,12 @@ def home(request: Request):
         name="index.html",
         context={}
     )
+
+
+# Health check endpoint for Render
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 # Test Gemini connection
